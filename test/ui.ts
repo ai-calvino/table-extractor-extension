@@ -255,6 +255,7 @@ const frames: TestFrame[] = [
 
 {
   const { w, $, load, data } = setup('<table style="outline: 1px solid red; box-shadow: 0 1px 4px black !important"><tr><th>Code</th><th>City</th></tr><tr><td>007</td><td>成都</td></tr></table>', 'en');
+  const originalShadow = $('table').style.boxShadow;
   w.document.elementFromPoint = () => $('td');
   w.HTMLElement.prototype.getBoundingClientRect = () => new w.DOMRect(10, 20, 290, 80);
   let copied = '';
@@ -263,8 +264,8 @@ const frames: TestFrame[] = [
   $('td').dispatchEvent(new w.MouseEvent('mouseover', { bubbles: true, composed: true }));
   const ui = $('#__tp-root').shadowRoot;
   assert.ok(ui);
-  assert.match($('table').style.boxShadow, /0 0 0 2px/);
-  assert.match($('table').style.boxShadow, /0 1px 4px/);
+  assert.match($('table').style.boxShadow, /\b(?:0(?:px)? ){3}2px\b/);
+  assert.match($('table').style.boxShadow, /\b0(?:px)? 1px 4px\b/);
   find(ui, '#__tp-icon').click();
   assert.equal(find(ui, '.summary').textContent, '2 rows × 2 columns');
   assert.equal(ui.querySelectorAll('.row').length, 13);
@@ -292,7 +293,7 @@ const frames: TestFrame[] = [
   assert.equal(find(ui, '#__tp-toast').textContent, '已复制');
   w.__tablePicker.clearHighlight();
   assert.equal($('table').style.outline, '1px solid red');
-  assert.equal($('table').style.boxShadow, '0 1px 4px black');
+  assert.equal($('table').style.boxShadow, originalShadow);
   assert.equal($('table').style.getPropertyPriority('box-shadow'), 'important');
   await w.chrome.storage.local.set({ hoverEnabled: false });
   assert.ok(find(ui, '#__tp-icon').hidden);

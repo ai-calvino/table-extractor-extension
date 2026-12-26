@@ -262,7 +262,7 @@ vendorDom.window.eval(xlsxSource);
 const vendor: typeof XLSX = vendorDom.window.XLSX;
 assert.equal(typeof vendor.write, 'function');
 vendorDom.window.eval(xlsxSource);
-assert.equal(vendorDom.window.XLSX.version, '0.18.5');
+assert.equal(vendorDom.window.XLSX.version, '0.20.3');
 const round = vendor.write(
   (() => {
     const wb = vendor.utils.book_new();

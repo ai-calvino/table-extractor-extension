@@ -16,18 +16,18 @@
   },
   "devDependencies": {
     "@types/chrome": "^0.3.10",
-    "@types/jsdom": "^21.1.7",
+    "@types/jsdom": "30.0.0",
     "@types/node": "^24.19.5",
     "esbuild": "^0.28.2",
     "fflate": "^0.8.4",
-    "jsdom": "^25.0.1",
+    "jsdom": "31.3.0",
     "playwright-core": "^1.66.1",
     "typescript": "~5.9.3",
-    "xlsx": "0.18.5"
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   },
   "type": "module",
   "engines": {
-    "node": ">=24.0.0"
+    "node": "^24.15.0 || >=26.0.0"
   },
   "license": "GPL-3.0-only",
   "repository": "github:ai-calvino/table-extractor-extension"

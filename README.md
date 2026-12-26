@@ -27,7 +27,7 @@ Searchable PDFs use their text layer where possible. The full package includes P
 
 ## Build from source
 
-Use Node.js 24 and npm. The two lockfiles pin the extension and document tool dependencies separately. The model preparation step downloads public files at pinned revisions and verifies their checksums. The installed extension loads its models locally.
+Use npm with Node.js 24.15 or later in the 24.x series. The two lockfiles pin the extension and document tool dependencies separately. npm downloads SheetJS CE 0.20.3 from cdn.sheetjs.com and checks its integrity against the root lockfile. The model preparation step downloads public files at pinned revisions and verifies their checksums. The installed extension loads its models locally.
 
 ```sh
 npm ci --ignore-scripts
