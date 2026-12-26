@@ -1,0 +1,17 @@
+{
+  "extensionName": {
+    "message": "表格助手 Table Extractor"
+  },
+  "shortName": {
+    "message": "表格助手"
+  },
+  "description": {
+    "message": "預覽、複製及下載網頁表格，支援 Excel、CSV、Markdown 等格式。所有資料均在本機處理。"
+  },
+  "actionTitle": {
+    "message": "表格助手：擷取網頁表格"
+  },
+  "commandTitle": {
+    "message": "開啟表格助手"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "extensionName": {
+    "message": "表格助手 Table Extractor"
+  },
+  "shortName": {
+    "message": "表格助手"
+  },
+  "description": {
+    "message": "免费提取网页、截图、图片和 PDF 中的表格，校对后导出 Excel、CSV 等格式。支持离线识别，无需登录。"
+  },
+  "actionTitle": {
+    "message": "表格助手：提取页面表格"
+  },
+  "commandTitle": {
+    "message": "打开表格助手"
+  }
+}

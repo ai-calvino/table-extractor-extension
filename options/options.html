@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="settings">Settings</title>
+  <link rel="preload" href="../fonts/ui-zh.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../src/ui.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <header>
+    <div class="flex wrap">
+      <div class="brand grow"><span class="mark" data-icon="mark"></span><span data-i18n="app"></span></div>
+      <label class="flex" data-icon="globe">
+        <span data-i18n="language"></span>
+        <select id="language" data-label="language"></select>
+      </label>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1 data-i18n="formats"></h1>
+    <p class="muted" data-i18n="intro"></p>
+    <div class="columns">
+      <section>
+        <div class="flex toolbar">
+          <span id="count" class="grow"></span>
+          <button id="common" data-i18n="common"></button>
+          <button id="reset" data-i18n="defaults"></button>
+        </div>
+        <ol id="list"></ol>
+      </section>
+      <aside>
+        <h2 data-i18n="menuPreview"></h2>
+        <p class="muted" data-i18n="help"></p>
+        <div id="preview" aria-hidden="true"></div>
+        <div class="flex muted note" data-icon="lock"><span data-i18n="local"></span></div>
+      </aside>
+    </div>
+  </main>
+  <div id="status" role="status"></div>
+  <script src="options.js"></script>
+</body>
+</html>

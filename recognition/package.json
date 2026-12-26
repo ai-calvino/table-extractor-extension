@@ -1,0 +1,34 @@
+{
+  "name": "table-extractor-offline",
+  "version": "1.9.2",
+  "private": true,
+  "type": "module",
+  "description": "Optional local document tools for Table Extractor",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "models": "node paddle/models.ts",
+    "build:paddle": "node ../scripts/pack.ts chrome",
+    "test:paddle": "node paddle/test.ts",
+    "e2e:paddle": "node paddle/e2e.ts",
+    "test": "node test.ts",
+    "e2e": "node e2e.ts",
+    "build": "node ../scripts/pack.ts quick"
+  },
+  "dependencies": {
+    "@tesseract.js-data/chi_sim": "1.0.0",
+    "@tesseract.js-data/eng": "1.0.0",
+    "onnxruntime-web": "1.31.1",
+    "paddleocr": "1.2.1",
+    "pdfjs-dist": "6.5.438",
+    "tesseract.js": "7.0.0",
+    "tesseract.js-core": "7.0.0",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@types/pngjs": "6.0.5",
+    "pngjs": "7.0.0"
+  }
+}

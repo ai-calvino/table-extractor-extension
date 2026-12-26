@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Table Extractor</title>
+  <link rel="icon" href="../icons/icon32.png">
+  <link rel="stylesheet" href="../src/ui.css">
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+  <header>
+    <div class="wrap flex">
+      <div class="brand"><span class="mark" data-icon="mark"></span><span data-i18n="app"></span></div>
+      <h1 data-r="studio"></h1>
+      <span class="grow"></span>
+      <span class="flex muted privacy" data-icon="lock"><span data-r="local"></span></span>
+      <select id="language" data-label="language"></select>
+      <button id="open" data-icon="image" hidden><span data-r="pick"></span></button>
+      <input type="file" id="file" hidden accept="application/pdf,image/png,image/jpeg,image/webp">
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="home">
+      <div id="drop">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 116 88" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M18 22v-9a5 5 0 015-5h10m50 0h10a5 5 0 015 5v9m0 44v9a5 5 0 01-5 5H83m-50 0H23a5 5 0 01-5-5v-9" stroke-width="3" stroke-linecap="round"/>
+            <rect x="29" y="19" width="58" height="50" rx="4" fill="var(--paper)"/>
+            <path d="M30 33H86V22a3 3 0 00-3-3H33a3 3 0 00-3 3Z" fill="currentColor"/>
+            <path d="M29 44h58M29 56h58M49 33v36m17-36v36" stroke="var(--stroke)"/>
+          </svg>
+        </div>
+        <h2 data-r="start"></h2>
+        <p data-r="drop"></p>
+        <p class="local-hint" data-r="localHint"></p>
+        <div class="flex">
+          <button id="choose" class="primary" data-icon="image"><span data-r="pick"></span></button>
+          <button id="example" data-r="example"></button>
+        </div>
+        <small data-r="limits"></small>
+      </div>
+      <p class="muted" data-r="permission"></p>
+    </div>
+    <div id="work" hidden>
+      <section id="source" aria-labelledby="name">
+        <div class="flex line heading">
+          <span data-icon="image"></span><h2 class="grow ellipsis" id="name"></h2>
+          <div id="pager" class="flex" hidden>
+            <button id="prev" class="icon quiet" data-icon="prev" data-label="prev"></button>
+            <input id="page" data-tip="pageNum" min="1" type="number" value="1">
+            <span id="pages" class="muted"></span>
+            <button id="next" class="icon quiet" data-icon="next" data-label="next"></button>
+          </div>
+        </div>
+        <div class="flex line">
+          <div class="tabs flex">
+            <button id="area" data-r="area" aria-pressed="true"></button>
+            <button id="split" data-r="separators" aria-pressed="false"></button>
+          </div>
+          <select id="region" data-tip="region" hidden></select>
+          <button class="quiet" id="reset" data-r="clear"></button>
+          <span class="grow"></span>
+          <button id="zoom" class="quiet" data-r="zoom"></button>
+        </div>
+        <div class="viewer">
+          <div id="stage"><div id="box" hidden></div><div id="lines"></div><div id="reference" hidden></div></div>
+        </div>
+        <p class="help" id="hint"></p>
+        <div class="flex line bottom">
+          <select id="method" data-tip="method">
+            <option value="native" data-r="native"></option>
+            <option value="text" data-r="text"></option>
+            <option value="cards" data-r="cards"></option>
+            <option value="ocr" data-r="ocr"></option>
+          </select>
+          <select id="ocr-language" data-tip="ocrLang">
+            <option value="mixed" data-r="bilingual"></option>
+            <option value="eng" data-r="english"></option>
+          </select>
+          <label id="structure-box" data-tip="structureTip" hidden><input type="checkbox" id="structure" checked><span data-r="structure"></span></label>
+          <label id="append-box" data-tip="appendHint" hidden><input type="checkbox" id="append"><span data-r="append"></span></label>
+          <span class="grow"></span>
+          <button id="run" class="primary" data-r="run"></button>
+          <button id="cancel" data-i18n="cancel" hidden></button>
+        </div>
+      </section>
+      <section id="result" aria-labelledby="review">
+        <div class="flex line heading">
+          <span data-icon="edit"></span><h2 id="review" class="grow" data-r="result"></h2>
+          <span class="muted" id="size"></span>
+          <button id="unmerge" data-tip="mergeNote" hidden></button>
+          <button id="undo" class="quiet" data-r="undo" disabled></button>
+          <button id="redo" class="quiet" data-r="redo" disabled></button>
+        </div>
+        <div id="waiting">
+          <span class="waiting-icon" data-icon="mark"></span>
+          <h3 data-r="edit"></h3>
+          <p class="muted" data-r="ready"></p>
+        </div>
+        <div id="editing" hidden>
+          <div class="flex line commands">
+            <button id="add-row" data-r="addRow"></button>
+            <button id="add-column" data-r="addCol"></button>
+            <button id="del-row" data-r="deleteRow"></button>
+            <button id="del-column" data-r="deleteCol"></button>
+            <span class="grow"></span>
+            <button id="replace" class="quiet" data-icon="search" aria-expanded="false"><span data-r="replace"></span></button>
+          </div>
+          <form id="change" class="flex line" hidden>
+            <input type="text" class="grow" id="find" data-tip="find" required maxlength="1000">
+            <input type="text" class="grow" id="replacement" data-tip="replacement" maxlength="1000">
+            <button id="change-all" data-r="change"></button>
+          </form>
+          <div id="grid"><table data-tip="edit"></table></div>
+          <div class="help flex check-line">
+            <button type="button" id="check-next" hidden></button>
+            <button type="button" id="check-correct" data-r="checked" hidden></button>
+            <span data-r="help"></span>
+          </div>
+          <div class="flex line bottom">
+            <label class="grow"><input type="checkbox" id="header" checked><span data-i18n="firstHeader"></span></label>
+            <select id="format" data-tip="formats"></select>
+            <button id="copy" data-icon="copy"><span data-i18n="copy"></span></button>
+            <button id="save" class="primary" data-icon="download"><span data-i18n="download"></span></button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="status"><span id="status" role="status" aria-live="polite"></span><progress hidden value="0" max="100" id="progress"></progress></div>
+  </main>
+  <script src="../lib/xlsx.mini.min.js"></script>
+  <script type="module" src="studio.js"></script>
+</body>
+</html>

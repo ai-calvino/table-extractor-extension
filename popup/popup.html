@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="app">Table Extractor</title>
+  <link rel="preload" href="../fonts/ui-zh.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../src/ui.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="flex brand">
+      <span class="mark" data-icon="mark"></span>
+      <div class="grow">
+        <h1 data-i18n="app"></h1>
+        <p id="page-meta" class="muted ellipsis" role="status"></p>
+      </div>
+      <div class="flex tools">
+        <select id="language" data-label="language"></select>
+        <button id="rescan" class="icon quiet" data-label="scan" data-icon="rescan"></button>
+        <button id="formats" class="icon quiet" data-label="settings" data-icon="settings"></button>
+      </div>
+    </div>
+    <div class="flex filters">
+      <label class="search grow" data-icon="search">
+        <input id="search" type="search" data-label="search" autocomplete="off">
+      </label>
+      <select id="filter">
+        <option value="all" data-i18n="all"></option>
+        <option selected value="data" data-i18n="data"></option>
+        <option value="layout" data-i18n="layout"></option>
+      </select>
+    </div>
+  </header>
+  <div class="flex toolbar">
+    <label class="grow"><input id="select-all" type="checkbox" data-label="selectAll" disabled><span id="count"></span></label>
+    <button id="download-all" class="primary" data-icon="download" disabled data-label="sheets"><span data-i18n="export"></span></button>
+  </div>
+  <button id="dirty" hidden data-i18n="dirty"></button>
+  <main id="list"></main>
+  <footer class="flex">
+    <label><input id="hover-global" type="checkbox" role="switch" disabled><span data-i18n="hover"></span></label>
+    <label><input id="hover-site" type="checkbox" role="switch" disabled><span data-i18n="pause"></span></label>
+    <span class="privacy muted flex" data-icon="lock" data-label="local"></span>
+  </footer>
+
+  <template id="card">
+    <article class="card">
+      <div class="flex title-row">
+        <label class="pick-target"><input class="pick" type="checkbox"></label>
+        <h2 class="ellipsis"></h2>
+        <span class="kind"></span>
+        <span class="meta muted"></span>
+        <div class="grow"></div>
+        <button class="icon quiet locate"></button>
+        <button class="icon quiet expand"></button>
+      </div>
+      <div class="flex details muted"></div>
+      <div class="preview"><table></table></div>
+      <div class="flex actions">
+        <select class="format grow"></select>
+        <button class="copy"></button>
+        <button class="save"></button>
+      </div>
+    </article>
+  </template>
+  <dialog id="detail" aria-labelledby="detail-name" aria-describedby="column-hint">
+    <h2 id="detail-name" class="ellipsis"></h2>
+    <p id="column-hint" class="muted" data-i18n="columnHint"></p>
+    <div class="flex column-controls">
+      <label class="grow"><input id="all-columns" type="checkbox" data-label="allColumns"><span id="column-count"></span></label>
+      <button id="prev" class="icon quiet" data-icon="prev" data-label="prev"></button>
+      <span id="page-number"></span>
+      <button id="next" class="icon quiet" data-icon="next" data-label="next"></button>
+    </div>
+    <div class="grid"><table id="full"></table></div>
+    <div class="flex dialog-actions">
+      <label class="grow"><input id="first-header" type="checkbox"><span data-i18n="firstHeader"></span></label>
+      <button id="cancel" data-i18n="cancel"></button>
+      <button id="apply" class="primary" data-i18n="apply"></button>
+    </div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <script src="../lib/xlsx.mini.min.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

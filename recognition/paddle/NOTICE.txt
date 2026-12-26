@@ -1,0 +1,16 @@
+Additional local table recognition components
+
+PaddlePaddle PP-OCRv6_small_det, PP-OCRv6_small_rec, SLANet_plus
+ONNX models and character dictionaries from PaddlePaddle, Apache-2.0.
+The applicable Apache license text is included in ocr/core.LICENSE.
+The character lists are extracted losslessly from the model configurations.
+https://huggingface.co/PaddlePaddle/PP-OCRv6_small_det_onnx
+https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec_onnx
+https://huggingface.co/PaddlePaddle/SLANet_plus_onnx
+
+ONNX Runtime Web 1.31.1, copyright Microsoft Corporation. See
+paddle/ORT.txt and paddle/ORT-THIRD-PARTY.txt for license texts.
+
+paddleocr 1.2.1, copyright x3zvawq and contributors (MIT).
+The MIT license text is included above.
+https://github.com/x3zvawq/paddleocr.js

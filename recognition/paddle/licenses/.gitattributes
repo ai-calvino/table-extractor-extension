@@ -1,0 +1,2 @@
+# Preserve the pinned upstream checksums on all platforms.
+ORT*.txt -text

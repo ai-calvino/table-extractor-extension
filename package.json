@@ -1,0 +1,34 @@
+{
+  "name": "table-extractor-extension",
+  "version": "1.10.2",
+  "private": true,
+  "description": "Copy web tables and extract tables from images and PDFs locally in Chrome and Edge.",
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "typecheck": "tsc --noEmit && npm --prefix recognition run typecheck",
+    "test": "npm run build && node test/unit.ts && node test/ui.ts",
+    "e2e": "npm run build && node test/e2e.ts",
+    "icons": "python3 scripts/make-icons.py",
+    "models": "npm --prefix recognition run models",
+    "pack": "node scripts/pack.ts",
+    "pack:edge": "node scripts/pack.ts edge",
+    "check:release": "npm run typecheck && npm test && npm run models && npm --prefix recognition run build && npm --prefix recognition test && npm run pack && npm run pack:edge && node recognition/release-test.ts && npm --prefix recognition run test:paddle"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "@types/jsdom": "^21.1.7",
+    "@types/node": "^24.19.5",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "jsdom": "^25.0.1",
+    "playwright-core": "^1.66.1",
+    "typescript": "~5.9.3",
+    "xlsx": "0.18.5"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "license": "GPL-3.0-only",
+  "repository": "github:ai-calvino/table-extractor-extension"
+}

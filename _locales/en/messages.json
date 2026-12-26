@@ -1,0 +1,17 @@
+{
+  "extensionName": {
+    "message": "Table Extractor"
+  },
+  "shortName": {
+    "message": "TableExtract"
+  },
+  "description": {
+    "message": "Extract tables from websites, screenshots, images and PDFs. Review and export to Excel or CSV. Free offline OCR, no sign-in."
+  },
+  "actionTitle": {
+    "message": "Extract tables from this page"
+  },
+  "commandTitle": {
+    "message": "Open Table Extractor"
+  }
+}
