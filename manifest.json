@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "__MSG_extensionName__",
   "short_name": "__MSG_shortName__",
-  "version": "1.10.2",
+  "version": "1.10.3",
   "homepage_url": "https://table.calvino.top/",
   "description": "__MSG_description__",
   "minimum_chrome_version": "128",
