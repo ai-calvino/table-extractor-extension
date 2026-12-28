@@ -329,3 +329,24 @@ for (const id of ['json', 'sql', 'pandas', 'yaml', 'r'] as const) {
 assert.ok(formats.renderTable('html', noHeader, 0).includes('<td>007</td>'));
 assert.equal(formats.renderTable('tsv', noHeader, 0), '007\t成都\r\n008\t杭州');
 console.log('unit ok', captions.length, 'tables;', book.SheetNames.length, 'sheets');
+
+// Switch panels may be injected through a shadow host by another extension.
+{
+  const doc = load('<div id="panel"></div>').window.document;
+  const root = doc.getElementById('panel')!.attachShadow({ mode: 'open' });
+  root.innerHTML = `<div>
+    <div><span>允许在此网站运行</span><input type="checkbox"></div>
+    <div><span>始终翻译此站点</span><span><input type="checkbox" checked></span></div>
+    <div><span>example.org</span><button>管理黑名单</button></div>
+  </div>`;
+  assert.equal(detection.collect(doc).length, 0);
+  root.innerHTML = '<div><div><span>允许在此网站运行</span><span>on</span></div>' +
+    '<div><span>始终翻译此站点</span><span>on</span></div><div><span>tabwright.dev</span><span>管理黑名单</span></div></div>';
+  assert.equal(detection.collect(doc).length, 0);
+  const grid = '<div><div><span>Server</span><span>Status</span></div>' +
+    '<div><span>East</span><span>on</span></div><div><span>West</span><span>on</span></div></div>';
+  root.innerHTML = '<section role="menu">' + grid + '</section>';
+  assert.equal(detection.collect(doc).length, 0);
+  root.innerHTML = grid;
+  assert.equal(detection.collect(doc)[0].kind, 'div');
+}

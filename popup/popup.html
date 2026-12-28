@@ -37,11 +37,16 @@
     <label class="grow"><input id="select-all" type="checkbox" data-label="selectAll" disabled><span id="count"></span></label>
     <button id="download-all" class="primary" data-icon="download" disabled data-label="sheets"><span data-i18n="export"></span></button>
   </div>
+  <div id="image-tools" class="flex" hidden>
+    <label data-label="imageHint"><input type="checkbox" id="image-scan" role="switch"><span data-i18n="imageScan"></span></label>
+    <span id="image-status" class="muted" role="status"></span>
+  </div>
   <button id="dirty" hidden data-i18n="dirty"></button>
   <main id="list"></main>
   <footer class="flex">
     <label><input id="hover-global" type="checkbox" role="switch" disabled><span data-i18n="hover"></span></label>
     <label><input id="hover-site" type="checkbox" role="switch" disabled><span data-i18n="pause"></span></label>
+    <a id="feedback" href="https://github.com/zcpua/table-extractor-extension/issues/new" target="_blank" rel="noopener noreferrer" data-i18n="feedback" data-label="feedbackHint"></a>
     <span class="privacy muted flex" data-icon="lock" data-label="local"></span>
   </footer>
 

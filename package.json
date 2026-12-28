@@ -1,6 +1,6 @@
 {
   "name": "table-extractor-extension",
-  "version": "1.10.2",
+  "version": "1.10.3",
   "private": true,
   "description": "Copy web tables and extract tables from images and PDFs locally in Chrome and Edge.",
   "scripts": {
@@ -30,5 +30,5 @@
     "node": "^24.15.0 || >=26.0.0"
   },
   "license": "GPL-3.0-only",
-  "repository": "github:ai-calvino/table-extractor-extension"
+  "repository": "github:zcpua/table-extractor-extension"
 }

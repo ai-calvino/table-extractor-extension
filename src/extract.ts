@@ -411,6 +411,15 @@ function gridFromContainer(el: HTMLElement): DetectedTable | null {
   if (mode.value < 2 || mode.value > 16) return null;
   if (mode.count < Math.ceil(rows.length * 0.75)) return null;
   // A list of labels, or a feed of layout tables, is not another grid.
+  // Extension settings panels often contain two label/switch pairs and
+  // a final action. Checkbox.value defaults to "on" even when unchecked.
+  if (mode.value === 2) {
+    const toggles = rows.filter(row => row.querySelector('input[type="checkbox"], input[type="radio"], [role="switch"], [role="checkbox"], [role="menuitemcheckbox"]'));
+    if (toggles.length > rows.length / 2) return null;
+  }
+  for (let node: Element | null = el; node; node = parentEl(node)) {
+    if (node.matches('nav, [role="menu"], [role="menubar"], [role="toolbar"], [role="navigation"], [role="tablist"]')) return null;
+  }
   if (isLinkFarm(rows, mode.value) || rows.every(isLabelRow) || rows.every(hasNestedTable)) return null;
   const matrix: Rows = [];
   let longCells = 0;
@@ -428,6 +437,9 @@ function gridFromContainer(el: HTMLElement): DetectedTable | null {
     matrix.push(line);
   });
   if (matrix.length < 3) return null;
+  // Some settings widgets render toggle states as plain text above a site action.
+  if (mode.value === 2 && matrix.slice(0, -1).every(row => /^(on|off)$/i.test(row[1])) &&
+      (/^[\w-]+(?:\.[\w-]+)+$/.test(matrix.at(-1)![0]) || rows.at(-1)!.querySelector('button, a, [role="button"]'))) return null;
   if (nonempty < matrix.length * mode.value * 0.45) return null;
   if (longCells > matrix.length) return null;
   let caption = captionOf(el);

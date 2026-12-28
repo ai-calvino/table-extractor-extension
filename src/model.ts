@@ -2,7 +2,7 @@ import type { Language } from './i18n.ts';
 import type { FormatId } from './formats.ts';
 
 export type Rows = string[][];
-export type TableKind = 'html' | 'aria' | 'div';
+export type TableKind = 'html' | 'aria' | 'div' | 'ocr';
 export type Coordinate = [row: number, column: number];
 export type Span = [row: number, column: number, height: number, width: number];
 
@@ -57,6 +57,7 @@ export type ExtensionMessage =
   | { type: 'tp-context-action'; action: string | number };
 
 declare global {
+  var __scanPageImages: ((tabId: number, signal: AbortSignal, add: (rows: Rows) => void) => Promise<boolean>) | undefined;
   var __tablePicker: TablePicker | undefined;
   var XLSX: typeof import('xlsx') | undefined;
 }

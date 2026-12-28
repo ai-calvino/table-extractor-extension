@@ -336,3 +336,55 @@ const frames: TestFrame[] = [
 }
 
 console.log('Bilingual popup, workbook, options and content tests passed');
+
+{
+  const { w, $, all, start, data } = setup(read('popup/popup.html'), 'en', {}, frames);
+  const jobs: { signal: AbortSignal; add: (rows: string[][]) => void }[] = [];
+  w.__scanPageImages = async (_id: number, signal: AbortSignal, add: (rows: string[][]) => void) => {
+    jobs.push({ signal, add });
+    await new Promise(resolve => signal.addEventListener('abort', resolve));
+    return false;
+  };
+  start();
+  await wait(0);
+  assert.equal($<HTMLAnchorElement>('#feedback').href, 'https://github.com/zcpua/table-extractor-extension/issues/new');
+  assert.equal(jobs.length, 0);
+  assert.equal($<HTMLInputElement>('#image-scan').checked, false);
+  $('#image-scan').click();
+  await wait(0);
+  assert.equal(data.scanPageImages, true);
+  assert.equal(jobs.length, 1);
+  assert.equal(all('.card').length, 2);
+  const first = $('.pick');
+  first.click();
+  const imageRows = [['Code', 'Cost'], ['001', '2']];
+  jobs[0].add(imageRows);
+  assert.equal(all('.card').length, 3);
+  assert.equal($('.pick'), first);
+  assert.equal($<HTMLInputElement>('.pick').checked, false);
+  assert.equal($('.card:last-child .kind').textContent, 'OCR');
+  assert.equal($<HTMLInputElement>('.card:last-child .pick').checked, false);
+  $('#rescan').click();
+  await wait(0);
+  assert.ok(jobs[0].signal.aborted);
+  jobs[0].add(imageRows);
+  assert.equal(all('.card').length, 2);
+  jobs[1].add(imageRows);
+  $('#image-scan').click();
+  await wait(0);
+  assert.ok(jobs[1].signal.aborted);
+  assert.equal(all('.card').length, 2);
+  assert.equal(data.scanPageImages, false);
+  w.close();
+}
+
+{
+  const { w, $, start } = setup(read('popup/popup.html'), 'en', { scanPageImages: true }, []);
+  w.__scanPageImages = async () => true;
+  start();
+  await wait(0);
+  assert.equal($<HTMLInputElement>('#image-scan').checked, true);
+  assert.match($('#image-status').textContent || '', /Select area/);
+  assert.match($('#list').textContent || '', /No tables found/);
+  w.close();
+}

@@ -8,7 +8,7 @@ const dist = path.join(root, 'dist');
 const chrome = fs.readFileSync(path.join(dist, 'table-extractor.zip'));
 assert.ok(chrome.equals(fs.readFileSync(path.join(dist, 'table-extractor-' + manifest.version + '.zip'))));
 const files = [
-  'studio.html', 'studio.js', 'launch.js', 'pdf/pdf.min.mjs', 'pdf/pdf.worker.min.mjs',
+  'studio.html', 'studio.js', 'launch.js', 'page-entry.js', 'pdf/pdf.min.mjs', 'pdf/pdf.worker.min.mjs',
   'ocr/core.wasm.js', 'ocr/eng.traineddata', 'ocr/chi_sim.traineddata',
   'paddle/PP-OCRv6_small_det.onnx', 'paddle/PP-OCRv6_small_rec.onnx', 'paddle/SLANet_plus.onnx',
   'paddle/worker.js', 'paddle/ort-wasm-simd-threaded.wasm', 'NOTICE.txt'
@@ -42,6 +42,7 @@ for (const edge of [false, true]) {
   const csp = actual.content_security_policy.extension_pages;
   assert.match(csp, /connect-src 'self' blob: data:;/);
   assert.doesNotMatch(csp, /https?:|\*|'unsafe-eval'/);
+  assert.match(text('popup/popup.html'), /src="\.\.\/recognition\/page-entry\.js"[\s\S]+src="popup\.js"/);
   assert.match(text('popup/popup.html'), /src="\.\.\/recognition\/launch\.js"/);
   assert.doesNotMatch(text('recognition/studio.js'), /launchWebAuthFlow|\/v1\/ocr|cloud-dialog|https?:\/\//);
   for (const file of files) assert.ok(entries['recognition/' + file]?.length, file);
