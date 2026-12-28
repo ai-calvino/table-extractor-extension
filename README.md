@@ -4,6 +4,12 @@
 
 Copy a table from a webpage, choose the columns to keep, or extract tables from an image or PDF. The extension runs in Chrome and Edge 128 or later. Table data, screenshots and documents are processed on your device. No account or API key is required.
 
+## Scan large images and send feedback
+
+**Scan large images** is off by default in the full build. When enabled, the popup shows page tables first, then processes up to three loaded, readable images on the main page locally. Images must be at least 480 × 240 and displayed at 240 × 120 or larger. Hidden images and duplicates are skipped. Use **Select area** when the browser restricts cross-origin image access.
+
+Closing the popup or turning the switch off stops recognition. OCR results start unchecked for review. **Feedback** opens a [public GitHub issue](https://github.com/zcpua/table-extractor-extension/issues/new) without attaching page URLs, images or tables. Remove private information before submitting.
+
 ## Try it on this page
 
 Install the extension, refresh this page and hover over the table. Use the icon at the top right to copy a format or the download arrow to save a file. In Excel, check that the two leading zeros in `007` are preserved.

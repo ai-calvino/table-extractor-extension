@@ -34,6 +34,9 @@ const meta = $('page-meta');
 const downloadAll = $<HTMLButtonElement>('download-all');
 const hoverGlobal = $<HTMLInputElement>('hover-global');
 const hoverSite = $<HTMLInputElement>('hover-site');
+const imageScan = $<HTMLInputElement>('image-scan');
+const imageStatus = $('image-status');
+let imageJob: AbortController | undefined;
 const dirty = $('dirty');
 const toastEl = $('toast');
 const state: PopupState = {
@@ -134,6 +137,7 @@ function renderPreview(card: HTMLElement, table: PopupTable) {
   find(card, '.meta').textContent = t('size', table.rowCount, table.colCount);
   const info = find(card, '.details');
   info.replaceChildren();
+  if (table.kind === 'ocr') info.append(t('reviewImage'));
   if (cols.length !== table.colCount) info.append(t('columns', cols.length, table.colCount));
   for (const flag of ['inFrame', 'hidden', 'layout', 'truncated'] as const) {
     if (!table[flag]) continue;
@@ -174,10 +178,11 @@ function renderCard(table: PopupTable, formats: TE.Format[]) {
   };
   const locate = find<HTMLButtonElement>(card, '.locate');
   labelButton(locate, 'locate', 'locate');
+  locate.hidden = table.kind === 'ocr';
   locate.disabled = table.hidden;
   locate.onclick = () => highlight(table, true);
   card.onmouseenter = () => {
-    if (table.hidden) return scheduleClear();
+    if (table.hidden || table.kind === 'ocr') return scheduleClear();
     clearTimeout(clearTimer);
     clearTimeout(highlightTimer);
     highlightTimer = window.setTimeout(() => highlight(table, false), 130);
@@ -212,8 +217,8 @@ function renderCard(table: PopupTable, formats: TE.Format[]) {
   return card;
 }
 
-function render() {
-  scheduleClear();
+function render(added?: PopupTable) {
+  if (!added) scheduleClear();
   const query = search.value.trim().toLowerCase();
   const candidates = filter.value === 'all' ? state.tables
     : state.tables.filter(table => table.layout === (filter.value === 'layout'));
@@ -234,10 +239,15 @@ function render() {
   }
   meta.textContent = (host || t('page')) + ' · ' + t(total === 1 ? 'oneTable' : 'tables', total);
   meta.title = meta.textContent;
-  if (!state.tables.length) return empty('empty', 'emptyHint');
+  if (!state.tables.length) return imageJob ? empty('readingImages') : empty('empty', 'emptyHint');
   if (!total && filter.value === 'data' && !query) return empty('noData');
   if (!state.results.length) return empty('noMatches');
   const formats = TE.visibleFormats(state.formatPrefs);
+  // Keep focused controls and an open column editor attached as OCR arrives.
+  if (added && list.querySelector('.card')) {
+    if (state.results.includes(added)) list.append(renderCard(added, formats));
+    return;
+  }
   const cards = document.createDocumentFragment();
   for (const table of state.results) cards.append(renderCard(table, formats));
   list.replaceChildren(cards);
@@ -356,8 +366,66 @@ async function scanFrames(tabId: number) {
   return frames;
 }
 
+function stopImages() {
+  imageJob?.abort();
+  imageJob = undefined;
+  imageStatus.textContent = '';
+}
+
+async function scanImages() {
+  const tabId = state.tab?.id;
+  if (!imageScan.checked || !globalThis.__scanPageImages || state.error || state.scanning || tabId == null) return;
+  stopImages();
+  const job = imageJob = new AbortController();
+  if (!state.tables.length) empty('readingImages');
+  else imageStatus.textContent = t('readingImages');
+  try {
+    const skipped = await globalThis.__scanPageImages(tabId, job.signal, rows => {
+      if (job.signal.aborted) return;
+      const index = state.tables.length;
+      const table: PopupTable = {
+        kind: 'ocr', caption: '', rows, rowCount: rows.length, colCount: rows[0].length,
+        headerRowCount: 1, layout: false, hidden: false, inFrame: false, truncated: false,
+        index, order: index, frameId: 0, localId: -1 - index, selected: false,
+        columns: rows[0].map((_, i) => i), format: TE.resolveQuickFormat(state.lastFormat, state.formatPrefs).id
+      };
+      imageStatus.textContent = t('readingImages');
+      state.tables.push(table);
+      render(table);
+    });
+    if (!job.signal.aborted) imageStatus.textContent = skipped ? t('skippedImages') : '';
+  } catch {
+    if (!job.signal.aborted) imageStatus.textContent = t('skippedImages');
+  } finally {
+    if (imageJob === job) {
+      imageJob = undefined;
+      if (!state.tables.length) render();
+    }
+  }
+}
+
+imageScan.onchange = async () => {
+  imageScan.disabled = true;
+  try {
+    await chrome.storage.local.set({ scanPageImages: imageScan.checked });
+    if (imageScan.checked) void scanImages();
+    else {
+      stopImages();
+      state.tables = state.tables.filter(table => table.kind !== 'ocr');
+      render();
+    }
+  } catch {
+    imageScan.checked = !imageScan.checked;
+    toast(t('saveFailed'));
+  } finally {
+    imageScan.disabled = false;
+  }
+};
+window.addEventListener('pagehide', stopImages);
+
 async function scan() {
   if (state.scanning) return;
+  stopImages();
   state.scanning = true;
   state.error = '';
   state.tables = [];
@@ -395,6 +463,7 @@ async function scan() {
     $<HTMLButtonElement>('rescan').disabled = false;
     render();
     list.scrollTop = 0;
+    void scanImages();
   }
 }
 
@@ -512,10 +581,12 @@ chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender) => {
 
 async function init() {
   const prefs: Record<string, unknown> = await chrome.storage.local.get({
-    hoverEnabled: true, formatPrefs: null, lastFormat: 'tsv', language: 'auto'
+    scanPageImages: false, hoverEnabled: true, formatPrefs: null, lastFormat: 'tsv', language: 'auto'
   }).catch(() => ({}));
   state.formatPrefs = TE.normalizeFormatPrefs(prefs.formatPrefs);
   state.lastFormat = lastFormat(prefs.lastFormat);
+  $('image-tools').hidden = !globalThis.__scanPageImages;
+  imageScan.checked = prefs.scanPageImages === true;
   hoverGlobal.checked = prefs.hoverEnabled !== false;
   hoverGlobal.disabled = false;
   TableI18n.bindLanguage(prefs.language, () => {

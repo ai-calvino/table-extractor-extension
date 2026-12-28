@@ -30,5 +30,5 @@
     "node": "^24.15.0 || >=26.0.0"
   },
   "license": "GPL-3.0-only",
-  "repository": "github:ai-calvino/table-extractor-extension"
+  "repository": "github:zcpua/table-extractor-extension"
 }

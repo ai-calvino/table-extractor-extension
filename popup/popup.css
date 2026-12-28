@@ -74,3 +74,8 @@ dialog::backdrop { background: #00000066; }
 .grid th label { overflow-wrap: anywhere; max-width: 215px; max-height: 90px; overflow: auto; align-items: baseline; }
 .grid .excluded { color: var(--muted); background: var(--tint); opacity: .65; }
 .dialog-actions { margin-top: 10px; justify-content: flex-end; }
+#image-tools { margin: 0 12px 7px; font-size: 11px; justify-content: space-between; }
+#image-tools label { flex: none; }
+#image-status { text-align: right; }
+#feedback { margin-left: auto; color: var(--accent); text-underline-offset: 2px; }
+footer .privacy { margin-left: 0; }

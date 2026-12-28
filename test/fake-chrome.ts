@@ -9,6 +9,7 @@ export interface TestPreferences {
   formatPrefs?: FormatPreference[];
   hoverDisabledHosts?: Record<string, boolean>;
   hoverEnabled?: boolean;
+  scanPageImages?: boolean;
 }
 export interface TestFrame {
   frameId: number;

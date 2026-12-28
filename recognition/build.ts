@@ -63,6 +63,12 @@ export async function buildRecognition(browser: BrowserTarget, paddle: boolean) 
     bundle: true, platform: 'browser', target: 'chrome128', format: 'esm', charset: 'utf8', legalComments: 'inline'
   });
   if (paddle) {
+    edit('popup/popup.html', html => html.replace('<script src="popup.js">',
+      '<script src="../recognition/page-entry.js"></script>\n  <script src="popup.js">'));
+    await build({
+      absWorkingDir: here, entryPoints: ['page-entry.ts'], outdir: studio,
+      bundle: true, platform: 'browser', target: 'chrome128', format: 'iife'
+    });
     const { bundleModels } = await import('./paddle/models.ts');
     const dir = path.join(studio, 'paddle');
     bundleModels(dir);

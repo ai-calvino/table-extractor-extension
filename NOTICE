@@ -11,7 +11,7 @@ warranties of merchantability and fitness for a particular purpose.
 See LICENSE for the full terms.
 
 Source and build instructions
-https://github.com/ai-calvino/table-extractor-extension
+https://github.com/zcpua/table-extractor-extension
 
 The included libraries, models and fonts retain their respective terms.
 See lib/xlsx.LICENSE, fonts/OFL-noto-sans-sc.txt, recognition/NOTICE.txt,
